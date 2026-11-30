@@ -155,11 +155,12 @@ resource "aws_iam_access_key" "csb_v2" {
 }
 
 resource "aws_iam_user_policy_attachment" "csb_policies" {
-  for_each = toset([
+  for_each = {
     # Each brokerpak will use a separate policy so it is clear which permissions they individually require.
-    local.brokerpak_aws_ses_arn
-  ])
+    (local.brokerpak_aws_ses_arn) = local.brokerpak_aws_ses_arn
+    openbao                       = aws_iam_policy.brokerpak_openbao.arn
+  }
 
   user       = aws_iam_user.csb.name
-  policy_arn = each.key
+  policy_arn = each.value
 }

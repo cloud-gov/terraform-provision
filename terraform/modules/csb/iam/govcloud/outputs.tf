@@ -1,4 +1,13 @@
 // CSB
+output "openbao_environment" {
+  description = "Non-secret deployment defaults consumed by the existing CSB deployment."
+  value = {
+    BP_OPENBAO_PARAMETER_KEY_ID  = aws_kms_key.openbao_custody.arn
+    BP_OPENBAO_ROOT_STORE_PREFIX = local.openbao_root_store_prefix
+    BP_OPENBAO_RECOVERY_PREFIX   = local.openbao_recovery_prefix
+  }
+}
+
 output "csb_access_key_id_prev" {
   value = ""
 }

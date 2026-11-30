@@ -780,6 +780,7 @@ output "csb" {
       email_notification_topic_arn = module.sns.cg_platform_notifications_arn
       slack_notification_topic_arn = module.sns.cg_platform_slack_notifications_arn
     }
+    openbao_environment = module.csb_iam.openbao_environment
   }
 }
 
