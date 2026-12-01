@@ -55,9 +55,9 @@ locals {
 
 locals {
   redis_prefix_map = {
-    "production" : "prd",
-    "staging" : "stg",
-    "development" : "dev"
+    "production" : "prod",
+    "staging" : "stage",
+    "development" : "development"
   }
   redis_prefix = local.redis_prefix_map[var.stack_description]
 }
