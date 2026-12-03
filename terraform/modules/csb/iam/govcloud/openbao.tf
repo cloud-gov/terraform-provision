@@ -6,6 +6,7 @@ locals {
   openbao_root_parameters   = "arn:${data.aws_partition.current.partition}:ssm:${data.aws_region.current.region}:${local.this_aws_account_id}:parameter${local.openbao_root_store_prefix}/*"
   openbao_recovery_params   = "arn:${data.aws_partition.current.partition}:ssm:${data.aws_region.current.region}:${local.this_aws_account_id}:parameter${local.openbao_recovery_prefix}/*"
   openbao_seal_keys         = "arn:${data.aws_partition.current.partition}:kms:${data.aws_region.current.region}:${local.this_aws_account_id}:key/*"
+  openbao_seal_aliases      = "arn:${data.aws_partition.current.partition}:kms:${data.aws_region.current.region}:${local.this_aws_account_id}:alias/csb/openbao/bao-${local.openbao_guid_pattern}-seal"
 }
 
 # Shared by this environment
@@ -13,6 +14,9 @@ resource "aws_kms_key" "openbao_custody" {
   description             = "${var.stack_description} OpenBao broker credential custody"
   enable_key_rotation     = true
   deletion_window_in_days = 30
+  tags = {
+    Name = "${var.stack_description}-csb-openbao-custody"
+  }
 
   lifecycle {
     prevent_destroy = true
@@ -21,6 +25,11 @@ resource "aws_kms_key" "openbao_custody" {
       error_message = "OpenBao prerequisites must be provisioned in AWS GovCloud."
     }
   }
+}
+
+resource "aws_kms_alias" "openbao_custody" {
+  name          = "alias/csb/${var.stack_description}/openbao-custody"
+  target_key_id = aws_kms_key.openbao_custody.key_id
 }
 
 data "aws_iam_policy_document" "brokerpak_openbao_govcloud" {
@@ -76,6 +85,9 @@ data "aws_iam_policy_document" "brokerpak_openbao_govcloud" {
       "kms:UntagResource",
       "kms:ScheduleKeyDeletion",
       "kms:CancelKeyDeletion",
+      "kms:CreateAlias",
+      "kms:UpdateAlias",
+      "kms:DeleteAlias",
     ]
     resources = [local.openbao_seal_keys]
 
@@ -84,6 +96,20 @@ data "aws_iam_policy_document" "brokerpak_openbao_govcloud" {
       variable = "aws:ResourceTag/OpenBaoInstance"
       values   = [local.openbao_guid_pattern]
     }
+  }
+
+  statement {
+    sid       = "ManageSealAliases"
+    effect    = "Allow"
+    actions   = ["kms:CreateAlias", "kms:UpdateAlias", "kms:DeleteAlias"]
+    resources = [local.openbao_seal_aliases]
+  }
+
+  statement {
+    sid       = "ListAliases"
+    effect    = "Allow"
+    actions   = ["kms:ListAliases"]
+    resources = ["*"]
   }
 
   statement {
