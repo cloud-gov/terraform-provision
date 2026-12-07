@@ -33,7 +33,8 @@ data "aws_iam_policy_document" "platform_elasticache_policy" {
 
     resources = [
       "arn:${var.aws_partition}:elasticache:${var.aws_default_region}:${var.account_id}:replicationgroup:db-*",
-      "arn:${var.aws_partition}:elasticache:${var.aws_default_region}:${var.account_id}:replicationgroup:${local.elasticache_prefix}-*"
+      "arn:${var.aws_partition}:elasticache:${var.aws_default_region}:${var.account_id}:replicationgroup:${local.elasticache_prefix}-*",
+      "arn:${var.aws_partition}:elasticache:${var.aws_default_region}:${var.account_id}:replicationgroup:cg-aws-broker-${local.redis_prefix}-redis-*"
     ]
   }
 }
@@ -50,4 +51,13 @@ locals {
     "development" : "dev"
   }
   elasticache_prefix = local.elasticache_prefix_map[var.stack_description]
+}
+
+locals {
+  redis_prefix_map = {
+    "production" : "prod",
+    "staging" : "stage",
+    "development" : "development"
+  }
+  redis_prefix = local.redis_prefix_map[var.stack_description]
 }
