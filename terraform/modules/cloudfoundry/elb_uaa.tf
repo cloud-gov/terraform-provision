@@ -15,8 +15,15 @@ resource "aws_lb" "cf_uaa" {
 }
 
 resource "aws_wafv2_web_acl_association" "admin_waf" {
+  count        = contains(["development", "staging"], var.stack_description) ? 1 : 0
   resource_arn = aws_lb.cf_uaa.arn
   web_acl_arn  = aws_wafv2_web_acl.admin_waf.arn
+}
+
+resource "aws_wafv2_web_acl_association" "cf_uaa_waf_core" {
+  count        = contains(["production"], var.stack_description) ? 1 : 0
+  resource_arn = aws_lb.cf_uaa.arn
+  web_acl_arn  = aws_wafv2_web_acl.cf_uaa_waf_core.arn
 }
 
 resource "aws_lb_target_group" "cf_gr_uaa_target" {
