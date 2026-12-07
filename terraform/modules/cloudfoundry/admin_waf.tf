@@ -3,13 +3,6 @@ resource "aws_wafv2_web_acl" "admin_waf" {
   description = "Admin WAF Rules"
   scope       = "REGIONAL"
 
-  # Regarding tags_all, see https://github.com/hashicorp/terraform-provider-aws/issues/24386#issuecomment-1109340765
-  lifecycle {
-    # Regarding rule: If you make updates to the WAF rules in this file, you must remove `rule` so they apply.
-    # This is a workaround to an issue: https://github.com/hashicorp/terraform-provider-aws/issues/33124
-    ignore_changes = [rule, tags_all]
-  }
-
   default_action {
     allow {}
   }
