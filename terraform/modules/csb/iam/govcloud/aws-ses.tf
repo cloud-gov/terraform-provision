@@ -147,7 +147,7 @@ resource "aws_iam_policy" "brokerpak_aws_ses" {
 }
 
 resource "aws_iam_user" "brokerpak_aws_ses" {
-  name = "${var.stack_description}-csb-aws-ses"
+  name = "${var.stack_description}-csb" # preserve this username since it it currently used by csb.
 }
 
 resource "aws_iam_access_key" "brokerpak_aws_ses" {
