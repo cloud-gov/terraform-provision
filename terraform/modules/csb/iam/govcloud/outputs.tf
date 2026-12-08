@@ -1,4 +1,23 @@
 // CSB
+output "openbao_environment" {
+  description = "Non-secret deployment defaults consumed by the existing CSB deployment."
+  value = {
+    BP_OPENBAO_PARAMETER_KEY_ID  = aws_kms_key.openbao_custody.arn
+    BP_OPENBAO_ROOT_STORE_PREFIX = local.openbao_root_store_prefix
+    BP_OPENBAO_RECOVERY_PREFIX   = local.openbao_recovery_prefix
+  }
+}
+
+// SES brokerpak
+output "ses_access_key_id_curr" {
+  value = aws_iam_access_key.brokerpak_aws_ses.id
+}
+
+output "ses_secret_access_key_curr" {
+  value     = aws_iam_access_key.brokerpak_aws_ses.secret
+  sensitive = true
+}
+
 output "csb_access_key_id_prev" {
   value = ""
 }
@@ -9,11 +28,21 @@ output "csb_secret_access_key_prev" {
 }
 
 output "csb_access_key_id_curr" {
-  value = aws_iam_access_key.csb_v2.id
+  value = aws_iam_access_key.brokerpak_aws_ses.id
 }
 
 output "csb_secret_access_key_curr" {
-  value     = aws_iam_access_key.csb_v2.secret
+  value     = aws_iam_access_key.brokerpak_aws_ses.secret
+  sensitive = true
+}
+
+// OpenBao brokerpak
+output "openbao_access_key_id_curr" {
+  value = aws_iam_access_key.brokerpak_openbao.id
+}
+
+output "openbao_secret_access_key_curr" {
+  value     = aws_iam_access_key.brokerpak_openbao.secret
   sensitive = true
 }
 
