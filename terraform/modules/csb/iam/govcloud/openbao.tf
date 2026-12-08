@@ -168,3 +168,16 @@ resource "aws_iam_policy" "brokerpak_openbao" {
   description = "Additional permissions for the dedicated OpenBao brokerpak"
   policy      = data.aws_iam_policy_document.brokerpak_openbao_govcloud.json
 }
+
+resource "aws_iam_user" "brokerpak_openbao" {
+  name = "${var.stack_description}-csb-openbao"
+}
+
+resource "aws_iam_access_key" "brokerpak_openbao" {
+  user = aws_iam_user.brokerpak_openbao.name
+}
+
+resource "aws_iam_user_policy_attachment" "brokerpak_openbao" {
+  user       = aws_iam_user.brokerpak_openbao.name
+  policy_arn = aws_iam_policy.brokerpak_openbao.arn
+}

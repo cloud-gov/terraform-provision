@@ -146,21 +146,18 @@ resource "aws_iam_policy" "brokerpak_aws_ses" {
   policy      = data.aws_iam_policy_document.brokerpak_aws_ses_govcloud.json
 }
 
-resource "aws_iam_user" "csb" {
-  name = "${var.stack_description}-csb"
+resource "aws_iam_user" "brokerpak_aws_ses" {
+  name = "${var.stack_description}-csb-aws-ses"
 }
 
-resource "aws_iam_access_key" "csb_v2" {
-  user = aws_iam_user.csb.name
+resource "aws_iam_access_key" "brokerpak_aws_ses" {
+  user = aws_iam_user.brokerpak_aws_ses.name
 }
 
-resource "aws_iam_user_policy_attachment" "csb_policies" {
-  for_each = {
-    # Each brokerpak will use a separate policy so it is clear which permissions they individually require.
-    (local.brokerpak_aws_ses_arn) = local.brokerpak_aws_ses_arn
-    openbao                       = aws_iam_policy.brokerpak_openbao.arn
-  }
+resource "aws_iam_user_policy_attachment" "brokerpak_aws_ses" {
+  # Keep this to preserve the existing ARN instance key when moving the attachment's state
+  for_each = toset([local.brokerpak_aws_ses_arn])
 
-  user       = aws_iam_user.csb.name
-  policy_arn = each.value
+  user       = aws_iam_user.brokerpak_aws_ses.name
+  policy_arn = each.key
 }

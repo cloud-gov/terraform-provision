@@ -743,11 +743,20 @@ output "csb" {
   sensitive   = true
   value = {
     iam = {
+      ses = {
+        access_key_id_curr     = module.csb_iam.ses_access_key_id_curr
+        secret_access_key_curr = module.csb_iam.ses_secret_access_key_curr
+      }
+      # Compatibility alias for older CSB deployments
       csb = {
-        access_key_id_curr     = module.csb_iam.csb_access_key_id_curr
-        secret_access_key_curr = module.csb_iam.csb_secret_access_key_curr
+        access_key_id_curr     = module.csb_iam.ses_access_key_id_curr
+        secret_access_key_curr = module.csb_iam.ses_secret_access_key_curr
         access_key_id_prev     = module.csb_iam.csb_access_key_id_prev
         secret_access_key_prev = module.csb_iam.csb_secret_access_key_prev
+      }
+      openbao = {
+        access_key_id_curr     = module.csb_iam.openbao_access_key_id_curr
+        secret_access_key_curr = module.csb_iam.openbao_secret_access_key_curr
       }
       csb_helper = {
         access_key_id_curr     = module.csb_iam.csb_helper_access_key_id_curr

@@ -8,6 +8,16 @@ output "openbao_environment" {
   }
 }
 
+// SES brokerpak
+output "ses_access_key_id_curr" {
+  value = aws_iam_access_key.brokerpak_aws_ses.id
+}
+
+output "ses_secret_access_key_curr" {
+  value     = aws_iam_access_key.brokerpak_aws_ses.secret
+  sensitive = true
+}
+
 output "csb_access_key_id_prev" {
   value = ""
 }
@@ -18,11 +28,21 @@ output "csb_secret_access_key_prev" {
 }
 
 output "csb_access_key_id_curr" {
-  value = aws_iam_access_key.csb_v2.id
+  value = aws_iam_access_key.brokerpak_aws_ses.id
 }
 
 output "csb_secret_access_key_curr" {
-  value     = aws_iam_access_key.csb_v2.secret
+  value     = aws_iam_access_key.brokerpak_aws_ses.secret
+  sensitive = true
+}
+
+// OpenBao brokerpak
+output "openbao_access_key_id_curr" {
+  value = aws_iam_access_key.brokerpak_openbao.id
+}
+
+output "openbao_secret_access_key_curr" {
+  value     = aws_iam_access_key.brokerpak_openbao.secret
   sensitive = true
 }
 
