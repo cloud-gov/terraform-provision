@@ -147,7 +147,9 @@ resource "aws_iam_policy" "brokerpak_aws_ses" {
 }
 
 resource "aws_iam_user" "brokerpak_aws_ses" {
-  name = "${var.stack_description}-csb-aws-ses"
+  # NOTE: This user has not been renamed yet because there is a larger migration effort due to dependencies on KMS permissions
+  # that are granted to this user during provisoning time of SES instances (see CSB).
+  name = "${var.stack_description}-csb" # TODO: migrate to a new IAM user with a new name to clarify this is specific to SES
 }
 
 resource "aws_iam_access_key" "brokerpak_aws_ses" {
