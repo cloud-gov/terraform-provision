@@ -226,7 +226,7 @@ updates:
     schedule:
       interval: "weekly"
   - package-ecosystem: "terraform"
-    directory: "/terraform/modules/network_firewall"
+    directory: "/terraform/modules/nfw_inspection_vpc"
     schedule:
       interval: "weekly"
   - package-ecosystem: "terraform"
@@ -323,6 +323,10 @@ updates:
       interval: "weekly"
   - package-ecosystem: "terraform"
     directory: "/terraform/stacks/external"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "terraform"
+    directory: "/terraform/stacks/firewall-inspection-vpc"
     schedule:
       interval: "weekly"
   - package-ecosystem: "terraform"
