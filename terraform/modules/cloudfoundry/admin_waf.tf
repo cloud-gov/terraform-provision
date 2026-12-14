@@ -12,6 +12,9 @@ resource "aws_wafv2_web_acl" "admin_waf" {
     metric_name                = "${var.stack_description}-admin-waf-core-metric"
     sampled_requests_enabled   = true
   }
+
+  // see https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/wafv2_web_acl_rule
+  lifecycle { ignore_changes = [rule] }
 }
 
 resource "aws_wafv2_web_acl_rule" "admin_anonymous_ip_list" {
@@ -130,6 +133,91 @@ resource "aws_wafv2_web_acl_rule" "admin_core_rule_set" {
   }
 }
 
+resource "aws_wafv2_web_acl_rule" "cg_regex_rule" {
+  web_acl_arn = aws_wafv2_web_acl.admin_waf.arn
+  name        = "CG-RegexPatternSets"
+  priority    = 50
+
+  action {
+    block {}
+  }
+
+  statement {
+    or_statement {
+      statement {
+        regex_pattern_set_reference_statement {
+          arn = aws_wafv2_regex_pattern_set.jndi_regex.arn
+          field_to_match {
+            uri_path {}
+          }
+          text_transformation {
+            priority = 0
+            type     = "NONE"
+          }
+        }
+      }
+      statement {
+        regex_pattern_set_reference_statement {
+          arn = aws_wafv2_regex_pattern_set.jndi_regex.arn
+          field_to_match {
+            query_string {}
+          }
+          text_transformation {
+            priority = 0
+            type     = "NONE"
+          }
+        }
+      }
+      statement {
+        regex_pattern_set_reference_statement {
+          arn = aws_wafv2_regex_pattern_set.jndi_regex.arn
+          field_to_match {
+            body {}
+          }
+          text_transformation {
+            priority = 0
+            type     = "NONE"
+          }
+        }
+      }
+      statement {
+        regex_pattern_set_reference_statement {
+          arn = aws_wafv2_regex_pattern_set.jndi_regex.arn
+          field_to_match {
+            single_header {
+              name = "user-agent"
+            }
+          }
+          text_transformation {
+            priority = 0
+            type     = "NONE"
+          }
+        }
+      }
+      statement {
+        regex_pattern_set_reference_statement {
+          arn = aws_wafv2_regex_pattern_set.jndi_regex.arn
+          field_to_match {
+            single_header {
+              name = "accept"
+            }
+          }
+          text_transformation {
+            priority = 0
+            type     = "NONE"
+          }
+        }
+      }
+    }
+  }
+
+  visibility_config {
+    cloudwatch_metrics_enabled = true
+    metric_name                = "${var.stack_description}-admin-waf-CG-RegexPatternSets"
+    sampled_requests_enabled   = true
+  }
+}
+
 resource "aws_wafv2_web_acl_rule" "admin_allow_trusted_ips" {
   web_acl_arn = aws_wafv2_web_acl.admin_waf.arn
   name        = "AllowTrustedIPs"
@@ -239,14 +327,28 @@ resource "aws_wafv2_web_acl_rule" "admin_anti_ddos" {
   name        = "AWS-AWSManagedRulesAntiDDoSRuleSet"
   priority    = 80
 
-  action {
-    block {}
+  override_action {
+    count {}
   }
 
   statement {
     managed_rule_group_statement {
       name        = "AWSManagedRulesAntiDDoSRuleSet"
       vendor_name = "AWS"
+
+      managed_rule_group_configs {
+        aws_managed_rules_anti_ddos_rule_set {
+          client_side_action_config {
+            challenge {
+              usage_of_action = "ENABLED"
+
+              exempt_uri_regular_expression {
+                regex_string = "\\/api(\\/|$)|\\.(acc|avi|css|gif|jpe?g|js|mp[34]|ogg|otf|pdf|png|tiff?|ttf|webm|webp|woff2?)$"
+              }
+            }
+          }
+        }
+      }
     }
   }
 
