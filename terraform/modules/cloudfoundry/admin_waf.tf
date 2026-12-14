@@ -242,10 +242,6 @@ resource "aws_wafv2_web_acl_rule" "admin_anti_ddos" {
   name        = "AWS-AWSManagedRulesAntiDDoSRuleSet"
   priority    = 80
 
-  action {
-    block {}
-  }
-
   statement {
     managed_rule_group_statement {
       name        = "AWSManagedRulesAntiDDoSRuleSet"
