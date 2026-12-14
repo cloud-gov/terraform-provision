@@ -1,3 +1,4 @@
+# Preserve terraform address history
 moved {
   from = aws_iam_user.csb
   to   = aws_iam_user.brokerpak_aws_ses
