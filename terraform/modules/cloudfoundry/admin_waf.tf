@@ -247,6 +247,16 @@ resource "aws_wafv2_web_acl_rule" "admin_anti_ddos" {
     managed_rule_group_statement {
       name        = "AWSManagedRulesAntiDDoSRuleSet"
       vendor_name = "AWS"
+
+      managed_rule_group_configs {
+        aws_managed_rules_anti_ddos_rule_set {
+          client_side_action_config {
+            challenge {
+              usage_of_action = "ENABLED"
+            }
+          }
+        }
+      }
     }
   }
 
