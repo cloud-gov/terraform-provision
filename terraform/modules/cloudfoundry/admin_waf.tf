@@ -123,6 +123,14 @@ resource "aws_wafv2_web_acl_rule" "admin_core_rule_set" {
     managed_rule_group_statement {
       name        = "AWSManagedRulesCommonRuleSet"
       vendor_name = "AWS"
+
+      rule_action_override {
+        action_to_use {
+          count {}
+        }
+
+        name = "SizeRestrictions_BODY"
+      }
     }
   }
 
