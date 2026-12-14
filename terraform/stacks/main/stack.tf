@@ -158,13 +158,13 @@ resource "aws_lb" "main" {
 }
 
 resource "aws_wafv2_web_acl_association" "admin_waf_core" {
-  count        = contains(["development", "staging"], var.stack_description) ? 1 : 0
+  count        = contains(["development"], var.stack_description) ? 1 : 0
   resource_arn = aws_lb.main.arn
   web_acl_arn  = module.cf.admin_waf_arn
 }
 
 resource "aws_wafv2_web_acl_association" "main_waf_core" {
-  count        = contains(["production"], var.stack_description) ? 1 : 0
+  count        = contains(["staging", "production"], var.stack_description) ? 1 : 0
   resource_arn = aws_lb.main.arn
   web_acl_arn  = module.cf.cf_uaa_waf_core_arn
 }
