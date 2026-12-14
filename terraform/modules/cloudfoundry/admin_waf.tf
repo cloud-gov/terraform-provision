@@ -12,6 +12,9 @@ resource "aws_wafv2_web_acl" "admin_waf" {
     metric_name                = "${var.stack_description}-admin-waf-core-metric"
     sampled_requests_enabled   = true
   }
+
+  // see https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/wafv2_web_acl_rule
+  lifecycle { ignore_changes = [rule] }
 }
 
 resource "aws_wafv2_web_acl_rule" "admin_anonymous_ip_list" {
