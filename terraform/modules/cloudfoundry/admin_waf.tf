@@ -253,6 +253,10 @@ resource "aws_wafv2_web_acl_rule" "admin_anti_ddos" {
           client_side_action_config {
             challenge {
               usage_of_action = "ENABLED"
+
+              exempt_uri_regular_expressions {
+                regex_string = "\\/api(\\/|$)|\\.(acc|avi|css|gif|jpe?g|js|mp[34]|ogg|otf|pdf|png|tiff?|ttf|webm|webp|woff2?)$"
+              }
             }
           }
         }
