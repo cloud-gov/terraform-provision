@@ -146,20 +146,20 @@ resource "aws_iam_policy" "brokerpak_aws_ses" {
   policy      = data.aws_iam_policy_document.brokerpak_aws_ses_govcloud.json
 }
 
-resource "aws_iam_user" "csb" {
-  name = "${var.stack_description}-csb"
+resource "aws_iam_user" "brokerpak_aws_ses" {
+  # NOTE: This user has not been renamed yet because there is a larger migration effort due to dependencies on KMS permissions
+  # that are granted to this user during provisoning time of SES instances (see CSB).
+  name = "${var.stack_description}-csb" # TODO: migrate to a new IAM user with a new name to clarify this is specific to SES
 }
 
-resource "aws_iam_access_key" "csb_v2" {
-  user = aws_iam_user.csb.name
+resource "aws_iam_access_key" "brokerpak_aws_ses" {
+  user = aws_iam_user.brokerpak_aws_ses.name
 }
 
-resource "aws_iam_user_policy_attachment" "csb_policies" {
-  for_each = toset([
-    # Each brokerpak will use a separate policy so it is clear which permissions they individually require.
-    local.brokerpak_aws_ses_arn
-  ])
+resource "aws_iam_user_policy_attachment" "brokerpak_aws_ses" {
+  # Keep this to preserve the existing ARN instance key when moving the attachment's state
+  for_each = toset([local.brokerpak_aws_ses_arn])
 
-  user       = aws_iam_user.csb.name
+  user       = aws_iam_user.brokerpak_aws_ses.name
   policy_arn = each.key
 }
