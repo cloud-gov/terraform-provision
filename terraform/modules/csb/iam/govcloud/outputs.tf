@@ -1,19 +1,10 @@
-// CSB
-output "csb_access_key_id_prev" {
-  value = ""
+// SES brokerpak
+output "ses_access_key_id_curr" {
+  value = aws_iam_access_key.brokerpak_aws_ses.id
 }
 
-output "csb_secret_access_key_prev" {
-  value     = ""
-  sensitive = true
-}
-
-output "csb_access_key_id_curr" {
-  value = aws_iam_access_key.csb_v2.id
-}
-
-output "csb_secret_access_key_curr" {
-  value     = aws_iam_access_key.csb_v2.secret
+output "ses_secret_access_key_curr" {
+  value     = aws_iam_access_key.brokerpak_aws_ses.secret
   sensitive = true
 }
 
