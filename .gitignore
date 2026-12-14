@@ -10,12 +10,15 @@ tmp/*
 # Terraform files
 *.tfstate
 *.tfstate.backup
-.terraform*
+.terraform/
 *.tfvars
-.terraform.lock.hcl
 *.tfplan
 terraform-plan-output.txt
 terraform.json
+
+# Do NOT ignore .terraform.lock.hcl — it is intentionally committed per
+# cloud-gov/private#3193 to pin provider plugin versions/hashes against
+# supply-chain tampering.
 
 # Eclipse IDE files
 .project
