@@ -133,6 +133,91 @@ resource "aws_wafv2_web_acl_rule" "admin_core_rule_set" {
   }
 }
 
+resource "aws_wafv2_web_acl_rule" "cg_regex_rule" {
+  web_acl_arn = aws_wafv2_web_acl.admin_waf.arn
+  name        = "CG-RegexPatternSets"
+  priority    = 50
+
+  action {
+    block {}
+  }
+
+  statement {
+    or_statement {
+      statement {
+        regex_pattern_set_reference_statement {
+          arn = aws_wafv2_regex_pattern_set.jndi_regex.arn
+          field_to_match {
+            uri_path {}
+          }
+          text_transformation {
+            priority = 0
+            type     = "NONE"
+          }
+        }
+      }
+      statement {
+        regex_pattern_set_reference_statement {
+          arn = aws_wafv2_regex_pattern_set.jndi_regex.arn
+          field_to_match {
+            query_string {}
+          }
+          text_transformation {
+            priority = 0
+            type     = "NONE"
+          }
+        }
+      }
+      statement {
+        regex_pattern_set_reference_statement {
+          arn = aws_wafv2_regex_pattern_set.jndi_regex.arn
+          field_to_match {
+            body {}
+          }
+          text_transformation {
+            priority = 0
+            type     = "NONE"
+          }
+        }
+      }
+      statement {
+        regex_pattern_set_reference_statement {
+          arn = aws_wafv2_regex_pattern_set.jndi_regex.arn
+          field_to_match {
+            single_header {
+              name = "user-agent"
+            }
+          }
+          text_transformation {
+            priority = 0
+            type     = "NONE"
+          }
+        }
+      }
+      statement {
+        regex_pattern_set_reference_statement {
+          arn = aws_wafv2_regex_pattern_set.jndi_regex.arn
+          field_to_match {
+            single_header {
+              name = "accept"
+            }
+          }
+          text_transformation {
+            priority = 0
+            type     = "NONE"
+          }
+        }
+      }
+    }
+  }
+
+  visibility_config {
+    cloudwatch_metrics_enabled = true
+    metric_name                = "${var.stack_description}-admin-waf-CG-RegexPatternSets"
+    sampled_requests_enabled   = true
+  }
+}
+
 resource "aws_wafv2_web_acl_rule" "admin_allow_trusted_ips" {
   web_acl_arn = aws_wafv2_web_acl.admin_waf.arn
   name        = "AllowTrustedIPs"
