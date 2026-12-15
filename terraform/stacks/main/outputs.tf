@@ -747,6 +747,10 @@ output "csb" {
         access_key_id_curr     = module.csb_iam.ses_access_key_id_curr
         secret_access_key_curr = module.csb_iam.ses_secret_access_key_curr
       }
+      openbao = {
+        access_key_id_curr     = module.csb_iam.openbao_access_key_id_curr
+        secret_access_key_curr = module.csb_iam.openbao_secret_access_key_curr
+      }
       csb_helper = {
         access_key_id_curr     = module.csb_iam.csb_helper_access_key_id_curr
         secret_access_key_curr = module.csb_iam.csb_helper_secret_access_key_curr
@@ -778,6 +782,7 @@ output "csb" {
       email_notification_topic_arn = module.sns.cg_platform_notifications_arn
       slack_notification_topic_arn = module.sns.cg_platform_slack_notifications_arn
     }
+    openbao_environment = module.csb_iam.openbao_environment
   }
 }
 
