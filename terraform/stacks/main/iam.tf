@@ -96,7 +96,11 @@ module "logs_opensearch_s3_ingestor_policy" {
   aws_partition      = data.aws_partition.current.partition
   aws_default_region = var.aws_default_region
   account_id         = data.aws_caller_identity.current.account_id
+  sqs_queue_arns = [
+    module.ingestor_s3_cloudwatch_queue.queue_arn,
+  ]
 }
+
 
 module "platform_opensearch_s3_ingestor_policy" {
   source             = "../../modules/iam_role_policy/platform_opensearch_s3_ingestor"

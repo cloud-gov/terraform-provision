@@ -125,8 +125,16 @@ output "logs_opensearch_cf_audit_events_bucket_name" {
   value = module.logs-opensearch-cf-audit-events.bucket_name
 }
 
+output "logs_opensearch_cf_audit_events_bucket_arn" {
+  value = module.logs-opensearch-cf-audit-events.bucket_arn
+}
+
 output "logs_opensearch_aws_metrics_bucket_name" {
   value = module.logs-opensearch-aws-metrics.bucket_name
+}
+
+output "logs_opensearch_aws_metrics_bucket_arn" {
+  value = module.logs-opensearch-aws-metrics.bucket_arn
 }
 
 output "logs_concourse_audit_events_bucket_name" {

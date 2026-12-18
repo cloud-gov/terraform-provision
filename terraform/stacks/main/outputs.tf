@@ -621,6 +621,34 @@ output "logs_opensearch_aws_metrics_bucket_name" {
   value = module.cf.logs_opensearch_aws_metrics_bucket_name
 }
 
+
+output "logs_opensearch_metric_stream_bucket_name" {
+  value = module.opensearch_metrics_preprocessing.bucket_name[var.stack_description]
+}
+
+output "logs_opensearch_cloudwatch_stream_bucket_name" {
+  value = module.opensearch_cloudwatch_logs_preprocessing.bucket_name[var.stack_description]
+}
+
+output "logs_opensearch_falco_bucket_name" {
+  value = var.falco_bucket ? module.falco_blobstore_bucket[0].bucket_name : null
+}
+
+/* S3 -> SQS notification queue for the ingestor_cloudwatch_logs ingestor.
+   See docs/decisions/0002-adopt-sqs-notification-driven-s3-ingestion.md.
+   Scoped to ingestor_cloudwatch_logs only for now; see that ADR's
+   follow-up tracked work for extending this to the other S3-backed
+   ingestors (ingestor_s3/audit, ingestor_aws_metrics, ingestor_falco). */
+
+output "ingestor_s3_cloudwatch_queue_url" {
+  value = module.ingestor_s3_cloudwatch_queue.queue_url
+}
+
+output "ingestor_s3_cloudwatch_queue_name" {
+  value = module.ingestor_s3_cloudwatch_queue.queue_name
+}
+
+
 output "bosh_blobstore_bucket" {
   value = module.bosh_blobstore_bucket.bucket_name
 }

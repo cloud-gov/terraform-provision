@@ -269,6 +269,15 @@ module "opensearch_cloudwatch_logs_preprocessing" {
   aws_partition = data.aws_partition.current.partition
 }
 
+module "ingestor_s3_cloudwatch_queue" {
+  source        = "../../modules/s3_bucket_sqs_notification"
+  name          = "${var.stack_description}-logs-opensearch-cloudwatch"
+  bucket_id     = module.opensearch_cloudwatch_logs_preprocessing.bucket_name[var.stack_description]
+  bucket_arn    = module.opensearch_cloudwatch_logs_preprocessing.bucket_arn[var.stack_description]
+  aws_partition = data.aws_partition.current.partition
+  tags          = { Environment = var.stack_description, Ingestor = "ingestor_cloudwatch_logs" }
+}
+
 module "cf" {
   source = "../../modules/cloudfoundry"
 

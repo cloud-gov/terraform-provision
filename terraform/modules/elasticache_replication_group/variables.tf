@@ -12,13 +12,13 @@ variable "node_type" {
 variable "engine" {
   type        = string
   description = "Engine to use for Elasticache cluster (e.g. redis, valkey)"
-  default     = "redis"
+  default     = "valkey"
 }
 
 variable "engine_version" {
   type        = string
   description = "Engine version use for Elasticache cluster"
-  default     = "7.1"
+  default     = "9.2"
 }
 
 variable "num_cache_clusters" {
