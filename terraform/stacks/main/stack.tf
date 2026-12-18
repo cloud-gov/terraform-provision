@@ -554,6 +554,8 @@ module "opensearch_proxy_redis_cluster" {
   cluster_name       = "${var.stack_description}-opensearch-proxy"
   subnet_group_name  = module.elasticache_broker_network.elasticache_subnet_group
   security_group_ids = [module.elasticache_broker_network.elasticache_redis_security_group]
+  engine             = "valkey"
+  engine_version     = "9.2"
 }
 
 locals {
