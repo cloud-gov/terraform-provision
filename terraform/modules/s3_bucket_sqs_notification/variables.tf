@@ -1,5 +1,5 @@
 variable "name" {
-  description = "Name prefix used for the SQS queue (queue will be named \"${name}-s3-events\")."
+  description = "Name prefix used for the SQS queue (queue will be named \"<name>-s3-events\")."
   type        = string
 }
 
