@@ -1,6 +1,11 @@
 variable "stack_description" {
   type        = string
   description = "Like development, staging, or production."
+
+  validation {
+    condition     = can(regex("^[A-Za-z0-9][A-Za-z0-9_-]*$", var.stack_description))
+    error_message = "Use a nonempty environment name"
+  }
 }
 
 variable "sns_platform_notification_topic_arn" {
