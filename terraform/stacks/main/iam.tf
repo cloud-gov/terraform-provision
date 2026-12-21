@@ -315,6 +315,7 @@ resource "aws_iam_policy_attachment" "logs_opensearch_s3_ingestor" {
   name       = "${var.stack_description}-logs_opensearch_s3_ingestor"
   policy_arn = module.logs_opensearch_s3_ingestor_policy.arn
   roles = [
+    module.logs_opensearch_ingestor_role.role_name,
     module.logs_opensearch_ingestor_s3_role.role_name,
   ]
   users = [
