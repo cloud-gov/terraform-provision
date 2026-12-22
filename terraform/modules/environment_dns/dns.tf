@@ -240,7 +240,7 @@ resource "aws_route53_record" "csb_helper_domain" {
   zone_id = var.zone_id
   ttl     = 300
 
-  records = [local.csb_helper_domain_recor]
+  records = [local.csb_helper_domain_record]
 }
 
 resource "aws_route53_record" "diego_api_bbs_lb_dns_name_a" {
