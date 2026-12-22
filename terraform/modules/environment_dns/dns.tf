@@ -216,9 +216,9 @@ resource "aws_route53_record" "brokered_mail_ns" {
 locals {
   external_domain               = "external-domains-${var.stack_name}.cloud.gov"
   csb_helper_domain_name        = "services.${var.domain}."
-  csb_helper_domain_record      = "services.${var.domain}.${local.external_domain}."
+  csb_helper_domain_record      = "services.${var.domain}.${local.external_domain}"
   csb_helper_acme_domain_name   = "_acme-challenge.services.${var.domain}."
-  csb_helper_acme_domain_record = "_acme-challenge.services.${var.domain}.${local.external_domain}."
+  csb_helper_acme_domain_record = "_acme-challenge.services.${var.domain}.${local.external_domain}"
 }
 
 // DNS records corresponding to the External Domain Service Instance
@@ -240,8 +240,7 @@ resource "aws_route53_record" "csb_helper_domain" {
   zone_id = var.zone_id
   ttl     = 300
 
-  records = [local.csb_helper_domain_record]
-
+  records = [local.csb_helper_domain_recor]
 }
 
 resource "aws_route53_record" "diego_api_bbs_lb_dns_name_a" {
