@@ -1,3 +1,9 @@
+locals {
+  common_tags = {
+    deployment = "ecr"
+  }
+}
+
 terraform {
   backend "s3" {
   }
@@ -7,9 +13,7 @@ provider "aws" {
   use_fips_endpoint = true
 
   default_tags {
-    tags = {
-      deployment = "ecr"
-    }
+    tags = local.common_tags
   }
 }
 
@@ -27,6 +31,7 @@ resource "aws_ecr_repository" "repository" {
 
   name                 = each.key
   image_tag_mutability = "MUTABLE"
+  tags                 = local.common_tags
 }
 
 resource "aws_ecr_lifecycle_policy" "ecr_repository_lifecycle_policy" {
