@@ -634,11 +634,6 @@ output "logs_opensearch_falco_bucket_name" {
   value = var.falco_bucket ? module.falco_blobstore_bucket[0].bucket_name : null
 }
 
-/* S3 -> SQS notification queue for the ingestor_cloudwatch_logs ingestor.
-   See docs/decisions/0002-adopt-sqs-notification-driven-s3-ingestion.md.
-   Scoped to ingestor_cloudwatch_logs only for now; see that ADR's
-   follow-up tracked work for extending this to the other S3-backed
-   ingestors (ingestor_s3/audit, ingestor_aws_metrics, ingestor_falco). */
 
 output "ingestor_s3_cloudwatch_queue_url" {
   value = module.ingestor_s3_cloudwatch_queue.queue_url
@@ -646,6 +641,14 @@ output "ingestor_s3_cloudwatch_queue_url" {
 
 output "ingestor_s3_cloudwatch_queue_name" {
   value = module.ingestor_s3_cloudwatch_queue.queue_name
+}
+
+output "ingestor_s3_metrics_queue_url" {
+  value = module.ingestor_s3_metrics_queue.queue_url
+}
+
+output "ingestor_s3_metrics_queue_name" {
+  value = module.ingestor_s3_metrics_queue.queue_name
 }
 
 

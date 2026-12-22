@@ -98,6 +98,7 @@ module "logs_opensearch_s3_ingestor_policy" {
   account_id         = data.aws_caller_identity.current.account_id
   sqs_queue_arns = [
     module.ingestor_s3_cloudwatch_queue.queue_arn,
+    module.ingestor_s3_metrics_queue.queue_arn,
   ]
 }
 

@@ -290,6 +290,15 @@ module "ingestor_s3_cloudwatch_queue" {
   tags          = { Environment = var.stack_description, Ingestor = "ingestor_cloudwatch_logs" }
 }
 
+module "ingestor_s3_metrics_queue" {
+  source        = "../../modules/s3_bucket_sqs_notification"
+  name          = "${var.stack_description}-logs-opensearch-metrics"
+  bucket_id     = module.opensearch_metrics_preprocessing.bucket_name[var.stack_description]
+  bucket_arn    = module.opensearch_metrics_preprocessing.bucket_arn[var.stack_description]
+  aws_partition = data.aws_partition.current.partition
+  tags          = { Environment = var.stack_description, Ingestor = "ingestor_aws_metrics" }
+}
+
 module "cf" {
   source = "../../modules/cloudfoundry"
 
